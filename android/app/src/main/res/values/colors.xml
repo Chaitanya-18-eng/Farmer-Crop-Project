@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KrushiMitra brand color: #49ec13 from Stitch MCP -->
+    <color name="primary_green">#49EC13</color>
+    <color name="primary_dark">#0A2E04</color>
+    <color name="background">#F4FCF0</color>
+    <color name="surface_white">#FFFFFF</color>
+</resources>

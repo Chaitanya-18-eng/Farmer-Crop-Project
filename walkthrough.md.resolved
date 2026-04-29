@@ -1,0 +1,148 @@
+# KrushiMitra — Setup & Walkthrough
+
+Plant disease identification app built with Flutter, Firebase Gemini AI, Riverpod, and multi-language support.
+
+---
+
+## ✅ What Was Built
+
+| Area | Details |
+|---|---|
+| **Design** | Stitch MCP color `#49ec13`, Inter font, 8px radius, Material 3 |
+| **Screens** | Splash → Scan → Loading → Results → History → Settings → Language → About |
+| **AI** | `firebase_ai` + `gemini-2.5-flash`, dynamic language injection |
+| **Database** | Firestore `scan_history` collection with real-time stream |
+| **State** | Riverpod `StateNotifier` for scan, language, history |
+| **Languages** | English 🇬🇧 · हिंदी 🇮🇳 · Español 🇪🇸 · मराठी 🇮🇳 |
+
+---
+
+## 📁 Project Structure
+
+```
+lib/
+├── main.dart               # Firebase init + EasyLocalization + ProviderScope
+├── app.dart                # MaterialApp.router + theme + localization
+├── firebase_options.dart   # ⚠️  Replace with flutterfire configure output
+│
+├── core/
+│   ├── theme/app_theme.dart          # Stitch design tokens
+│   ├── router/app_router.dart        # GoRouter + ShellRoute
+│   ├── models/scan_result.dart       # Data model (Gemini ↔ Firestore)
+│   ├── providers/
+│   │   ├── scan_provider.dart        # ScanNotifier (idle/loading/success/error)
+│   │   ├── language_provider.dart    # LanguageNotifier (SharedPrefs)
+│   │   └── history_provider.dart    # Firestore stream provider
+│   └── services/
+│       ├── gemini_service.dart       # Firebase AI / Gemini 2.5 Flash
+│       └── firestore_service.dart    # CRUD on scan_history
+│
+└── features/
+    ├── splash/splash_screen.dart
+    ├── shell/main_shell.dart
+    ├── scan/scan_screen.dart
+    │   └── widgets/analysis_loading_widget.dart
+    ├── results/results_screen.dart
+    ├── history/history_screen.dart
+    └── settings/
+        ├── settings_screen.dart
+        ├── language_screen.dart
+        └── about_us_screen.dart
+
+assets/translations/  en.json · hi.json · es.json · mr.json
+```
+
+---
+
+## 🔥 Firebase Setup (Required Before Running)
+
+> [!IMPORTANT]
+> The app **will not run** until you complete these steps.
+
+### Step 1 — Create Firebase Project
+1. Go to [console.firebase.google.com](https://console.firebase.google.com)
+2. Create a new project (e.g. `krushimitra-app`)
+
+### Step 2 — Enable Services
+- **Cloud Firestore** → Create database (Production or Test mode)
+- **Firebase AI Logic** → Enable Gemini API
+
+### Step 3 — Add Android App
+1. Register package: `com.krushmitra.krushi_mitra`
+2. Download [google-services.json](file:///c:/Codespaces/Farmer%20crop%20project/android/app/google-services.json)
+3. Replace the placeholder at: [android/app/google-services.json](file:///c:/Codespaces/Farmer%20crop%20project/android/app/google-services.json)
+
+### Step 4 — Configure Flutter
+```bash
+# Install FlutterFire CLI (one-time)
+dart pub global activate flutterfire_cli
+
+# In your project root:
+flutterfire configure
+```
+This regenerates [lib/firebase_options.dart](file:///c:/Codespaces/Farmer%20crop%20project/lib/firebase_options.dart) with your real credentials.
+
+### Step 5 — Firestore Security Rules (Development)
+```javascript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /scan_history/{document=**} {
+      allow read, write: if true; // Change for production!
+    }
+  }
+}
+```
+
+---
+
+## 🚀 Running the App
+
+```bash
+# In the project directory
+flutter pub get
+flutter run
+```
+
+---
+
+## 📱 Screen Flow
+
+```
+Launch → SplashScreen (KrushiMitra + team + Get Started)
+           ↓
+         MainShell (Bottom Nav: Scan | History | Settings)
+           ├── ScanScreen  →  [pick image]
+           │      ↓ (AnalysisLoadingWidget modal)
+           │   ResultsScreen  (disease, severity, treatment)
+           │
+           ├── HistoryScreen  (live Firestore stream, swipe-to-delete)
+           │
+           └── SettingsScreen
+                 ├── LanguageScreen  (en / hi / es / mr)
+                 └── AboutUsScreen   (mission text + team)
+```
+
+---
+
+## 🌍 Language Switching
+
+1. Go to **Settings → Change Language**
+2. Select any language (English, Hindi, Spanish, Marathi)
+3. Tap **Apply** — the entire UI and all AI responses will switch language
+
+The Gemini prompt appends:  
+`"Provide all text content strictly in [English|Hindi|Spanish|Marathi]"`
+
+---
+
+## 🎨 Design Tokens (from Stitch MCP)
+
+| Token | Value |
+|---|---|
+| Primary | `#49EC13` (vibrant green) |
+| On Primary | `#0A2E04` (dark green text) |
+| Background | `#F4FCF0` |
+| Font | Inter (Google Fonts) |
+| Radius | 8px |
+

@@ -1,0 +1,69 @@
+name: krushi_mitra
+description: "KrushiMitra - AI-powered plant disease identification app"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Firebase
+  firebase_core: ^3.10.0
+  cloud_firestore: ^5.6.5
+
+  # Image
+  image_picker: ^1.1.2
+
+  # Localization
+  easy_localization: ^3.0.7
+
+  # Navigation
+  go_router: ^15.1.2
+
+  # UI
+  google_fonts: ^6.2.1
+  lottie: ^3.3.1
+  flutter_animate: ^4.5.2
+  percent_indicator: ^4.2.3
+
+  # Storage
+  shared_preferences: ^2.5.2
+
+  # Utils
+  uuid: ^4.5.1
+  equatable: ^2.0.7
+  firebase_ai: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.13.1
+  build_runner: ^2.4.14
+  riverpod_generator: ^2.6.1
+  custom_lint: ^0.7.5
+  riverpod_lint: ^2.6.1
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/translations/
+    - assets/images/
+    - assets/animations/
+
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: false
+  image_path: "assets/images/app_logo.png"
