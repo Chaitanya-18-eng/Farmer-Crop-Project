@@ -38,3 +38,9 @@ This project is a high-performance Flutter application. To run it locally:
 
 ---
 *Developed with ❤️ for the farming community.*
+
+## 🗺️ Roadmap
+We are constantly working to make KrushiMitra more helpful. Upcoming features include:
+*   **🌤️ Hyper-local Weather Integration:** Real-time weather alerts and pest-risk predictions based on local environmental conditions.
+*   **📅 Personalized Crop Calendar:** A smart scheduling tool to track sowing, irrigation, and harvesting timelines for individual farmers.
+*   **🤖 Expert AI Chatbot:** An advanced conversational assistant to provide deep insights into soil health, fertilizers, and sustainable farming practices.
